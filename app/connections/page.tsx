@@ -1,17 +1,46 @@
-"use client"
- import {useState,useEffect}from "react";
-    import { developers } from "@/data/developers";
-export default function ConnectionsPage(){
-   const [likedid,setLikedid]= useState<number[]>([]);
-   
-   useEffect(()=>{
-    const savedLikes= localStorage.getItem("likedDeveloper")
-    if(savedLikes){
-        setLikedid(JSON.parse(savedLikes))
+"use client";
 
+import { useSyncExternalStore } from "react";
+import { developers } from "@/data/developers";
+
+function subscribeToLikes(onChange: () => void) {
+    function handleStorage(event: StorageEvent) {
+        if (event.key === "likedDeveloper" || event.key === null) onChange();
     }
-   },[])
-   const likedDevelopers = developers.filter((developer)=>likedid.includes(developer.id))
+
+    window.addEventListener("storage", handleStorage);
+    return () => window.removeEventListener("storage", handleStorage);
+}
+
+function getStoredLikes() {
+    try {
+        return window.localStorage.getItem("likedDeveloper");
+    } catch {
+        return null;
+    }
+}
+
+function getServerLikes() {
+    return null;
+}
+
+function parseLikedIds(savedLikes: string | null): number[] {
+    try {
+        const value: unknown = JSON.parse(savedLikes ?? "[]");
+        return Array.isArray(value)
+            ? value.filter((id): id is number => typeof id === "number" && Number.isInteger(id))
+            : [];
+    } catch {
+        return [];
+    }
+}
+
+export default function ConnectionsPage(){
+   // The server and initial hydration share an empty snapshot; browser storage
+   // is read after hydration without a synchronous state update in an effect.
+   const savedLikes = useSyncExternalStore(subscribeToLikes, getStoredLikes, getServerLikes);
+   const likedIds = parseLikedIds(savedLikes);
+   const likedDevelopers = developers.filter((developer)=>likedIds.includes(developer.id))
 
 
 

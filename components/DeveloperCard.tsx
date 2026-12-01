@@ -1,6 +1,6 @@
 "use client"
 
-import { developers } from "@/data/developers";
+import type { Developer } from "@/types/developer";
 import Link from "next/link";
 
 

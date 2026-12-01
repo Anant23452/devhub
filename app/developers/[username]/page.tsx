@@ -1,5 +1,4 @@
 import { developers } from "@/data/developers";
-import Link from "next/link";
 
 type DeveloperProfilePageProps = {
   params: Promise<{
