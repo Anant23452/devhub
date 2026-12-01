@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DevHub
 
-## Getting Started
+A Next.js and TypeScript prototype for browsing developer profiles and saving people you would like to connect with.
 
-First, run the development server:
+[Live preview](https://devhub-annt001.vercel.app/) · [Source](https://github.com/Anant23452/devhub)
 
-```bash
+## Current scope
+
+The developer directory uses a small static dataset in [data/developers.ts](data/developers.ts). You can browse cards, like or pass, open a profile, and view saved likes on the Connections page. Likes are stored in the current browser's local storage.
+
+This repository is a **frontend prototype**. It does not currently implement accounts, a MongoDB database, real connection requests, chat, or shared persistence. The profile and blog sections are placeholders.
+
+## Run locally
+
+Use Node.js 24 and npm.
+
+~~~sh
+git clone https://github.com/Anant23452/devhub.git
+cd devhub
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+~~~
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. No service credentials are required for the current static-data implementation.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+~~~sh
+npm run lint
+npm run build
+npm start
+~~~
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+There is no automated test suite in this repository yet.
 
-## Learn More
+## Code map
 
-To learn more about Next.js, take a look at the following resources:
+| Path | Purpose |
+| --- | --- |
+| [app/developers](app/developers) | Developer browsing and detail pages |
+| [app/connections/page.tsx](app/connections/page.tsx) | Saved developer list |
+| [components/DeveloperCard.tsx](components/DeveloperCard.tsx) | Reusable developer card |
+| [data/developers.ts](data/developers.ts) | Sample developer records |
+| [types/developer.ts](types/developer.ts) | TypeScript data model |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+**Stack:** Next.js App Router, React, TypeScript, and Tailwind CSS.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Next work
 
-## Deploy on Vercel
+- Restore and deduplicate saved likes when returning to the directory.
+- Replace placeholder pages with a clearly defined profile flow.
+- Add tests for persisted likes and empty states.
+- Design authenticated server workflows before adding real accounts or connections.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This project was bootstrapped with create-next-app. For the framework, see the [Next.js documentation](https://nextjs.org/docs).
